@@ -107,6 +107,8 @@ pub fn run(plan: Plan, cache_dir: &Path) -> Result<Outcome, String> {
             json!({
                 "rel_path": r.rel_path, "title": r.title, "month_folder": r.month_folder,
                 "year": r.year, "month": r.month, "thumb_version": scan::mtime_ms(&small_thumb(r)),
+                // Lets the income tracker recognise a cover whose folder was renamed.
+                "cover_mtime": r.cover_mtime,
             })
         })
         .collect();
